@@ -1,4 +1,4 @@
-const MimiLogo = document.getElementById('Mimi-logo');
+const mimiLogo = document.getElementById('Mimi-logo');
 const container = document.getElementById('mimi-container');
 
 let pos = { x: 100, y: 100 };
@@ -7,8 +7,8 @@ let logoWidth, logoHeight, containerWidth, containerHeight;
 
 function updateSizes() {
   // logo sizes in px
-  logoWidth = MimiLogo.offsetWidth;
-  logoHeight = MimiLogo.offsetHeight;
+  logoWidth = mimiLogo.offsetWidth;
+  logoHeight = mimiLogo.offsetHeight;
   containerWidth = window.innerWidth;
   containerHeight = window.innerHeight;
 }
@@ -29,28 +29,28 @@ function moveLogo() {
   // Bounce off sides
   if (pos.x <= 0 || pos.x + logoWidth >= containerWidth) {
     velocity.x *= -1;
-    MimiLogo.style.filter = `drop-shadow(0 0 15px ${randomColor()})`;
+    mimiLogo.style.filter = `drop-shadow(0 0 15px ${randomColor()})`;
   }
   if (pos.y <= 0 || pos.y + logoHeight >= containerHeight) {
     velocity.y *= -1;
-    MimiLogo.style.filter = `drop-shadow(0 0 15px ${randomColor()})`;
+    mimiLogo.style.filter = `drop-shadow(0 0 15px ${randomColor()})`;
   }
 
   // Clamp position within bounds in case of resize
   pos.x = Math.max(0, Math.min(pos.x, containerWidth - logoWidth));
   pos.y = Math.max(0, Math.min(pos.y, containerHeight - logoHeight));
 
-  MimiLogo.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+  mimiLogo.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
   requestAnimationFrame(moveLogo);
 }
 
 // Wait for logo image to load for correct sizing
-MimiLogo.onload = function() {
+mimiLogo.onload = function() {
   updateSizes();
   moveLogo();
 };
 // In case the image is cached and already loaded:
-if (MimiLogo.complete) {
+if (mimiLogo.complete) {
   updateSizes();
   moveLogo();
 }
